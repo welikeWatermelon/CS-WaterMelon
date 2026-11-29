@@ -4,3 +4,4 @@
 
 | 주제 | 문서 | 처음 정리한 날 |
 |---|---|---|
+| OSI 7계층 vs TCP/IP 4계층, 캡슐화, IP·MAC 주소, 포트 | [osi-tcpip.md](osi-tcpip.md) | 2026-11-30 |

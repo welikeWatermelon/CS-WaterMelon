@@ -45,7 +45,7 @@
 ## 🌐 Network  ★★
 
 ### 기본 모델
-- [ ] OSI 7계층 vs TCP/IP 4계층
+- [x] OSI 7계층 vs TCP/IP 4계층
 - [ ] 브라우저에 URL 입력 후 일어나는 일
 - [ ] IP, 서브넷, NAT, 공인/사설 IP
 
