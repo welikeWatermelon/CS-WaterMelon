@@ -8,7 +8,7 @@
 <!-- STATS:START -->
 | 연속 학습 | 최장 연속 | 총 학습일 | 푼 문제 | 정답률 |
 |:---:|:---:|:---:|:---:|:---:|
-| **1일** | 4일 | 5일 | 48개 | 23% |
+| **1일** | 4일 | 5일 | 54개 | 20% |
 <!-- STATS:END -->
 
 ## 과목별 진도
@@ -16,11 +16,11 @@
 <!-- SUBJECTS:START -->
 | 과목 | 로드맵 진도 | 학습일 | 문제 | 정답률 | 마지막 학습 |
 |---|---|:---:|:---:|:---:|:---:|
-| [OS](concepts/os/README.md) | `▰▱▱▱▱▱▱▱▱▱` 3/21 | 1 | 3 | 8% | 2026-11-27 |
-| [Network](concepts/network/README.md) | `▰▱▱▱▱▱▱▱▱▱` 1/18 | 1 | 8 | 50% | 2026-11-30 |
-| [DB](concepts/db/README.md) | `▰▱▱▱▱▱▱▱▱▱` 3/22 | 3 | 12 | 15% | 2026-11-27 |
+| [OS](concepts/os/README.md) | `▰▱▱▱▱▱▱▱▱▱` 3/21 | 2 | 7 | 19% | 2026-11-30 |
+| [Network](concepts/network/README.md) | `▰▱▱▱▱▱▱▱▱▱` 1/18 | 1 | 4 | 29% | 2026-11-30 |
+| [DB](concepts/db/README.md) | `▰▱▱▱▱▱▱▱▱▱` 3/22 | 4 | 15 | 18% | 2026-11-30 |
 | [Java](concepts/java/README.md) | `▰▱▱▱▱▱▱▱▱▱` 2/22 | 2 | 10 | 23% | 2026-11-27 |
-| [Spring](concepts/spring/README.md) | `▰▰▱▱▱▱▱▱▱▱` 4/21 | 3 | 15 | 18% | 2026-11-27 |
+| [Spring](concepts/spring/README.md) | `▰▰▱▱▱▱▱▱▱▱` 4/21 | 4 | 19 | 20% | 2026-11-30 |
 | [Infra / Cloud](concepts/infra/README.md) | `▱▱▱▱▱▱▱▱▱▱` 0/13 | 0 | 0 | — | — |
 | [시스템 설계](concepts/system-design/README.md) | `▱▱▱▱▱▱▱▱▱▱` 0/20 | 0 | 0 | — | — |
 <!-- SUBJECTS:END -->
@@ -28,7 +28,7 @@
 ## 최근 기록
 
 <!-- RECENT:START -->
-- [2026-11-30](logs/2026/11/2026-11-30.md) · network · 4/8
+- [2026-11-30](logs/2026/11/2026-11-30.md) · network, spring, os, db · 4/14
 - [2026-11-27](logs/2026/11/2026-11-27.md) · os, db, spring, java · 1/13
 - [2026-11-26](logs/2026/11/2026-11-26.md) · java, spring · 4/13
 - [2026-11-25](logs/2026/11/2026-11-25.md) · spring, db · 1/11
