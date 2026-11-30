@@ -205,10 +205,10 @@
 ## 🏗️ 시스템 설계  ★★★
 
 ### 캐시
-- [ ] 캐시 전략 (Cache-Aside, Write-Through, Write-Back)
-- [ ] 캐시 무효화, TTL
+- [x] 캐시 전략 (Cache-Aside, Write-Through, Write-Back)
+- [x] 캐시 무효화, TTL
 - [ ] 캐시 스탬피드, 핫키 문제
-- [ ] 로컬 캐시 vs 분산 캐시
+- [x] 로컬 캐시 vs 분산 캐시
 
 ### 비동기와 메시징
 - [ ] 메시지 큐 (Kafka vs RabbitMQ)

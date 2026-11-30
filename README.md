@@ -8,7 +8,7 @@
 <!-- STATS:START -->
 | 연속 학습 | 최장 연속 | 총 학습일 | 푼 문제 | 정답률 |
 |:---:|:---:|:---:|:---:|:---:|
-| **1일** | 4일 | 5일 | 54개 | 20% |
+| **2일** | 4일 | 6일 | 60개 | 22% |
 <!-- STATS:END -->
 
 ## 과목별 진도
@@ -22,12 +22,13 @@
 | [Java](concepts/java/README.md) | `▰▱▱▱▱▱▱▱▱▱` 2/22 | 2 | 10 | 23% | 2026-11-27 |
 | [Spring](concepts/spring/README.md) | `▰▰▱▱▱▱▱▱▱▱` 4/21 | 4 | 19 | 20% | 2026-11-30 |
 | [Infra / Cloud](concepts/infra/README.md) | `▱▱▱▱▱▱▱▱▱▱` 0/13 | 0 | 0 | — | — |
-| [시스템 설계](concepts/system-design/README.md) | `▱▱▱▱▱▱▱▱▱▱` 0/20 | 0 | 0 | — | — |
+| [시스템 설계](concepts/system-design/README.md) | `▰▰▱▱▱▱▱▱▱▱` 3/20 | 1 | 6 | 33% | 2026-12-01 |
 <!-- SUBJECTS:END -->
 
 ## 최근 기록
 
 <!-- RECENT:START -->
+- [2026-12-01](logs/2026/12/2026-12-01.md) · system-design · 2/6
 - [2026-11-30](logs/2026/11/2026-11-30.md) · network, spring, os, db · 4/14
 - [2026-11-27](logs/2026/11/2026-11-27.md) · os, db, spring, java · 1/13
 - [2026-11-26](logs/2026/11/2026-11-26.md) · java, spring · 4/13
@@ -54,5 +55,5 @@ CS-WaterMelon/
 - **퇴근**: 오답노트와 며칠 전 주제 복습
 
 <!-- UPDATED:START -->
-<sub>마지막 업데이트: 2026-11-30</sub>
+<sub>마지막 업데이트: 2026-12-01</sub>
 <!-- UPDATED:END -->
