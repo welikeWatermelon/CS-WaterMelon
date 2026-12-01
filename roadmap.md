@@ -182,7 +182,7 @@
 ## ☁️ Infra / Cloud  ★★
 
 ### AWS
-- [ ] VPC, 서브넷, 보안그룹, NACL
+- [x] VPC, 서브넷, 보안그룹, NACL
 - [ ] EC2, Auto Scaling, ELB(ALB/NLB)
 - [ ] RDS, S3, CloudFront
 - [ ] IAM 역할과 정책
