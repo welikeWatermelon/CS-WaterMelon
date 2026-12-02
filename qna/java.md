@@ -69,4 +69,4 @@
 
 ### 2026-12-03 — equals만 오버라이드할 때 (복습)
 **Q. equals만 오버라이드하고 hashCode를 안 하면?**
-- 기본 hashCode는 주소 기반이라 같은 값 객체도 다른 버킷 → 조회 실패·중복. 계약: equals가 true면 hashCode도 같아야 함
+- equals는 필드(name) 기준인데 기본 hashCode는 객체 자체 기준이라 값이 같은 두 객체도 해시가 달라 다른 버킷으로 감 → equals까지 가지 못해 조회 실패·중복. 계약: equals가 true면 hashCode도 같아야 함. 해결: equals에 쓴 필드로 hashCode도 오버라이드 (`Objects.hash(name)`, record는 자동)

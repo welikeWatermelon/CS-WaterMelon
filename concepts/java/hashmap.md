@@ -27,9 +27,10 @@
 
 ## equals/hashCode와의 관계
 
-- equals만 오버라이드하면 hashCode가 객체 주소 기반이라 같은 값 객체도 다른 버킷으로 가서 조회 실패·중복 발생
+- equals는 필드 기준인데 기본 hashCode는 객체 자체 기준이라, equals만 오버라이드하면 같은 값 객체도 해시가 달라 다른 버킷으로 가서 조회 실패·중복 발생
+- 버킷은 hashCode로 고르고 equals는 그 버킷 안에서만 써요. equals가 true여도 hashCode가 다르면 equals까지 가지 못해요
 - 계약: equals가 true면 hashCode도 같아야 해요 ([equals-hashcode-string.md](equals-hashcode-string.md))
-- key 객체의 필드를 put 이후에 바꾸면 hashCode가 달라져 다른 버킷을 찾아가요. key는 불변 객체가 안전해요 (value가 바뀌는 건 무관)
+- key 객체의 필드를 put 이후에 바꾸면 (객체 주소는 그대로여도) 필드로 계산한 hashCode 결과가 달라져 다른 버킷을 찾아가요. key는 불변 객체가 안전해요 (value가 바뀌는 건 무관)
 
 ## 동시성
 
@@ -42,3 +43,21 @@
 ## 면접 한 줄
 
 "HashMap은 hashCode로 버킷을 찾고 충돌하면 리스트(8개 이상이면 트리)로 연결해서 equals로 key를 확정해요. 버킷이 75% 차면 2배로 resize해요."
+
+## 코드 예시
+
+```java
+class Person {
+    private final String name;
+    Person(String name) { this.name = name; }
+
+    @Override public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Person)) return false;
+        return Objects.equals(name, ((Person) o).name);
+    }
+    @Override public int hashCode() { return Objects.hash(name); }  // equals와 같은 필드
+}
+// p1 == p2 → false (주소 다름), p1.hashCode() == p2.hashCode() → true (name 기준)
+// record Person(String name) {} 이면 equals·hashCode 자동 생성
+```
