@@ -126,7 +126,7 @@
 
 ### 컬렉션
 - [ ] ArrayList vs LinkedList
-- [ ] HashMap 내부 구조 (버킷, 해시 충돌, 트리화)
+- [x] HashMap 내부 구조 (버킷, 해시 충돌, 트리화)
 - [ ] TreeMap, LinkedHashMap
 - [ ] ConcurrentHashMap
 

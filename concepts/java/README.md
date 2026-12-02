@@ -6,3 +6,4 @@
 |---|---|---|
 | JVM 구조와 GC (Stack/Heap, GC Root, Young/Old, STW) | [jvm-gc.md](jvm-gc.md) | 2026-11-26 |
 | equals / hashCode, String Pool·불변성 | [equals-hashcode-string.md](equals-hashcode-string.md) | 2026-11-26 |
+| HashMap 내부 구조 (put 흐름, 트리화, resize, 동시성) | [hashmap.md](hashmap.md) | 2026-12-03 |

@@ -46,3 +46,27 @@
 - GC 로그(`-Xlog:gc*`)와 `jstat -gcutil`로 pause 시간, Full GC 빈도, GC 후 Old 사용량 확인
 - 힙 덤프(`jmap`, MAT)는 청소해도 Old가 안 줄어 누수가 의심될 때. GC 원인 확인 단계는 아님
 - 대응: G1·ZGC 같은 저지연 GC, 힙 크기 조정, 객체 생성 줄이기, 누수 수정
+
+### 2026-12-03 — HashMap put 흐름
+**Q. `map.put("apple", 1)`의 저장 위치는 어떻게 정해지나요?**
+- hashCode → 해시 섞기 → `hash & (버킷 수 - 1)`로 버킷 결정. 충돌하면 연결, 조회는 equals로 key 확정
+
+### 2026-12-03 — 충돌 쌓일 때 Java 8 개선
+**Q. 한 버킷에 충돌이 쌓이면 어떻게 완화하나요?**
+- 노드 8개 이상(버킷 64 이상)이면 레드블랙 트리로 변환, O(n) → O(log n). 6개 이하면 리스트로 복귀
+
+### 2026-12-03 — resize
+**Q. HashMap은 언제 resize하고 왜 비싼가요?**
+- 데이터 수가 버킷 수 × 0.75를 넘으면 2배 확장. 위치 계산이 바뀌어 전체 재배치(rehash) O(n). 초기 용량 지정으로 완화
+
+### 2026-12-03 — 가변 key
+**Q. key 객체의 필드를 put 이후에 바꾸면 get이 왜 실패하나요?**
+- hashCode가 달라져 다른 버킷을 조회해서 null. key는 불변 객체가 안전 (value 변경은 무관)
+
+### 2026-12-03 — HashMap 동시성
+**Q. HashMap에 여러 스레드가 동시에 put하면?**
+- 값 유실·size 오류·resize 충돌(Java 7은 무한 루프). 대안은 ConcurrentHashMap(CAS + 버킷 첫 노드 락). 복합 연산은 putIfAbsent·compute·merge
+
+### 2026-12-03 — equals만 오버라이드할 때 (복습)
+**Q. equals만 오버라이드하고 hashCode를 안 하면?**
+- 기본 hashCode는 주소 기반이라 같은 값 객체도 다른 버킷 → 조회 실패·중복. 계약: equals가 true면 hashCode도 같아야 함
