@@ -36,3 +36,20 @@
 **Q. DB 인덱스는 왜 B+Tree로 구현할까요?**
 - 중간 노드에 키만 저장 → 한 페이지에 키가 많이 들어가 fan-out↑ → 트리 높이↓ → 읽는 페이지(I/O)↓
 - 리프끼리 연결 리스트로 이어져 범위 검색 유리, 항상 리프까지 내려가 조회 시간 균일
+
+### 2026-12-04 — 복합 인덱스와 컬럼 순서
+**Q. 복합 인덱스 `(a, b)`는 어떤 조건에서 쓰이나요?**
+- a로 정렬하고 a가 같은 것끼리만 b로 정렬 → 왼쪽 접두사 규칙(Leftmost Prefix). `b` 단독은 못 탐
+- 앞 컬럼이 `=`로 고정되면 뒤 컬럼은 `=`·범위 모두 탐색 가능. 앞 컬럼이 범위이거나 중간 컬럼이 비면 그 뒤는 필터(ICP)로만 쓰임
+
+**Q. `WHERE status = ? AND created_at > ?`의 인덱스 컬럼 순서는?**
+- `(status, created_at)`. `=` 조건 컬럼을 앞, 범위 조건 컬럼을 뒤에 둬야 두 컬럼 모두로 범위를 좁힘
+- 카디널리티 기준은 둘 다 `=`일 때 고민
+
+**Q. `WHERE status = ? ORDER BY created_at DESC LIMIT 20`에서 `(status, created_at)` 인덱스의 추가 이득은?**
+- 정렬 생략: status 구간 안이 이미 created_at 순 → 역방향으로 읽고 LIMIT만큼만 읽고 종료, filesort 없음
+- 쓰기는 인덱스가 늘수록 느려짐. ORDER BY는 쿼리에 그대로 써야 함
+
+**Q. 쿼리 `① user_id = ? ORDER BY ordered_at DESC LIMIT 10`, `② user_id = ? AND status = ?`에 인덱스 하나만 만든다면?**
+- `(user_id, ordered_at)`: ①은 정렬까지 해결, ②는 user_id 탐색 + status 필터(사용자별 행 수가 적어 충분)
+- `(user_id, status, ordered_at)`은 ①에서 status가 비어 filesort 발생
