@@ -53,3 +53,7 @@
 **Q. 쿼리 `① user_id = ? ORDER BY ordered_at DESC LIMIT 10`, `② user_id = ? AND status = ?`에 인덱스 하나만 만든다면?**
 - `(user_id, ordered_at)`: ①은 정렬까지 해결, ②는 user_id 탐색 + status 필터(사용자별 행 수가 적어 충분)
 - `(user_id, status, ordered_at)`은 ①에서 status가 비어 filesort 발생
+
+### 2026-12-04 — 복합 인덱스로 정렬 생략 (복습)
+**Q. `(status, created_at)` 인덱스가 `WHERE status=? ORDER BY created_at DESC LIMIT 20`에서 주는 이득은?**
+- filesort 생략. status 구간 안이 created_at 순이라 거꾸로 읽고 20개만 읽은 뒤 멈춤
