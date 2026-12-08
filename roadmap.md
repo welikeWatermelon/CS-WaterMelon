@@ -166,7 +166,7 @@
 - [x] readOnly, 롤백 규칙
 
 ### 데이터 접근
-- [ ] JPA 영속성 컨텍스트, 1차 캐시, 변경 감지
+- [x] JPA 영속성 컨텍스트, 1차 캐시, 변경 감지
 - [ ] 지연 로딩과 N+1 문제, fetch join
 - [ ] JPA vs MyBatis
 - [ ] OSIV
